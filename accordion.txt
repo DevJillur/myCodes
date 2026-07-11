@@ -1,0 +1,117 @@
+<div class="accordion-section">
+<div class="accordion-section-wrapper">
+{% for block in section.blocks %}
+ {% unless block.settings.accordion_title == blank %}
+    <button class="accordion">{{ block.settings.accordion_title }}</button>
+    <div class="panel">
+      <span>{{ block.settings.accordion_content }}</span>
+    </div>
+ {% endunless %}
+{% endfor %}
+</div>
+</div>
+
+
+<style>
+
+  .additional-section{
+    margin: 20px auto;
+    display: block;
+    border-bottom: 1px solid #777777a8;
+  }
+
+  .accordion:focus {
+    border: none;
+    outline: none !important;
+    border-top: 1px solid;
+  }
+
+  .accordion {
+    background-color: #fff;
+    color: #000;
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    text-align: right;
+    border: none;
+    border-top: 1px solid #777777a8;
+    outline: none !important;
+    transition: 0.4s;
+    font-weight: bold;
+  }
+
+  .accordion:after {
+    content: '+';
+    font-size: 20px;
+    color: #000;
+    float: left;
+    margin-right: 5px;
+    transform: translate(0%, 0%) rotate(0deg);
+    transition: .5s;
+  }
+
+  .active:after {
+    content: "-";
+    transform: translate(0%, 0%) rotate(180deg);
+    transition: .5s;
+  }
+ 
+  .panel {
+    padding: 0 18px;
+    color: #000;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    text-align: right;
+  }
+  
+  .active {
+    color: #000;
+  }
+
+</style>
+
+
+<script>
+  var acc = document.getElementsByClassName("accordion");
+  var i;
+
+  for (i = 0; i < acc.length; i++) {
+    acc[i].addEventListener("click", function() {
+      this.classList.toggle("active");
+      var panel = this.nextElementSibling;
+      if (panel.style.maxHeight) {
+        panel.style.maxHeight = null;
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + "px";
+      }
+    });
+  }
+</script>
+
+
+
+
+
+
+
+"blocks": [
+		{
+		"type": "accordion",
+		"name": "accordion",
+		"settings": [
+			{
+			"type": "text",
+			"id"  : "accordion_title",
+			"label": "Accordion Title",
+			"default": "Type Accordion Title"
+			},
+			{
+			"type": "html",
+			"id"  : "accordion_content",
+			"label": "Accordion Content",
+			"default": "<p>You can input html code here</p>"
+			}
+	]
+}
+]
